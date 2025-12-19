@@ -70,14 +70,14 @@ interface Order { id: number; order_no: string; symbol: string; name: string; ma
 interface Trade { id: number; order_id: number; account_id: number; symbol: string; name: string; market: string; side: string; price: number; quantity: number; commission: number; trade_time: string }
 
 const PAGE_TITLES: Record<string, string> = {
-  comprehensive: 'Hyper Alpha Arena',
-  'system-logs': 'System Logs',
-  'prompt-management': 'Prompt Templates',
-  'signal-management': 'Signal System',
-  'trader-management': 'AI Trader Management',
-  'hyperliquid': 'Hyperliquid Trading',
-  'klines': 'K-Line Charts',
-  'premium-features': 'Premium Features',
+  comprehensive: '超级阿尔法竞技场',
+  'system-logs': '系统日志',
+  'prompt-management': '提示词模板',
+  'signal-management': '信号系统',
+  'trader-management': 'AI交易员管理',
+  'hyperliquid': 'Hyperliquid交易',
+  'klines': 'K线图表',
+  'premium-features': '高级功能',
 }
 
 function App() {
@@ -114,7 +114,7 @@ function App() {
             const session = decodeArenaSession(sessionParam)
             if (!session || !session.token.access_token) {
               console.error('Invalid session payload received')
-              toast.error('Login failed: Invalid session payload')
+              toast.error('登录失败：无效的会话数据')
               window.location.href = '/'
               return
             }
@@ -122,7 +122,7 @@ function App() {
             Cookies.default.set('arena_token', session.token.access_token, { expires: 7 })
             Cookies.default.set('arena_user', JSON.stringify(session.user), { expires: 7 })
             setAuthUser(session.user)
-            toast.success('Login successful!')
+            toast.success('登录成功！')
             window.location.href = '/'
             return
           }
@@ -137,7 +137,7 @@ function App() {
               const userData = await getUserInfo(tokenParam)
               if (!userData) {
                 console.error('[Callback] Failed to get user information')
-                toast.error('Login failed: Unable to get user information')
+                toast.error('登录失败：无法获取用户信息')
                 window.location.href = '/'
                 return
               }
@@ -154,12 +154,12 @@ function App() {
               }
 
               setAuthUser(userData)
-              toast.success('Login successful!')
+              toast.success('登录成功！')
               window.location.href = '/'
               return
             } catch (err) {
               console.error('[Callback] Error processing token:', err)
-              toast.error('Login failed: Unable to process token')
+              toast.error('登录失败：无法处理令牌')
               window.location.href = '/'
               return
             }
@@ -170,7 +170,7 @@ function App() {
 
           if (!code) {
             console.error('No authorization code received')
-            toast.error('Login failed: No authorization code received')
+            toast.error('登录失败：未收到授权码')
             window.location.href = '/'
             return
           }
@@ -178,7 +178,7 @@ function App() {
           const accessToken = await exchangeCodeForToken(code, state || '')
           if (!accessToken) {
             console.error('Failed to get access token')
-            toast.error('Login failed: Unable to get access token')
+            toast.error('登录失败：无法获取访问令牌')
             window.location.href = '/'
             return
           }
@@ -186,7 +186,7 @@ function App() {
           const userData = await getUserInfo(accessToken)
           if (!userData) {
             console.error('Failed to get user information')
-            toast.error('Login failed: Unable to get user information')
+            toast.error('登录失败：无法获取用户信息')
             window.location.href = '/'
             return
           }
@@ -198,7 +198,7 @@ function App() {
           window.location.href = '/'
         } catch (err) {
           console.error('Callback error:', err)
-          toast.error('Login error occurred')
+          toast.error('登录时发生错误')
           window.location.href = '/'
         }
       }
@@ -312,7 +312,7 @@ function App() {
             } else if (msg.type === 'trades') {
               setTrades(msg.trades || [])
             } else if (msg.type === 'order_filled') {
-              toast.success('Order filled')
+              toast.success('订单已成交')
               const env = tradingMode === 'testnet' || tradingMode === 'mainnet' ? tradingMode : undefined
               ws!.send(JSON.stringify({
                 type: 'get_snapshot',
@@ -325,7 +325,7 @@ function App() {
                 ...(env ? { environment: env } : {})
               }))
             } else if (msg.type === 'order_pending') {
-              toast('Order placed, waiting for fill', { icon: '⏳' })
+              toast('订单已提交，等待成交', { icon: '⏳' })
               const env = tradingMode === 'testnet' || tradingMode === 'mainnet' ? tradingMode : undefined
               ws!.send(JSON.stringify({
                 type: 'get_snapshot',
@@ -345,7 +345,7 @@ function App() {
             } else if (msg.type === 'trade_update') {
               // Real-time trade update - prepend to trades list
               setTrades(prev => [msg.trade, ...prev].slice(0, 100))
-              toast.success('New trade executed!', { duration: 2000 })
+              toast.success('新交易已执行！', { duration: 2000 })
             } else if (msg.type === 'position_update') {
               // Real-time position update
               setPositions(msg.positions || [])
@@ -375,7 +375,7 @@ function App() {
               }
             } else if (msg.type === 'error') {
               console.error(msg.message)
-              toast.error(msg.message || 'Order error')
+              toast.error(msg.message || '订单错误')
             }
           } catch (err) {
             console.error('Failed to parse WebSocket message:', err)
@@ -556,43 +556,43 @@ function App() {
   const placeOrder = (payload: any) => {
     if (!wsRef.current || wsRef.current.readyState !== WebSocket.OPEN) {
       console.warn('WS not connected, cannot place order')
-      toast.error('Not connected to server')
+      toast.error('未连接到服务器')
       return
     }
     try {
       wsRef.current.send(JSON.stringify({ type: 'place_order', ...payload }))
-      toast('Placing order...', { icon: '📝' })
+      toast('正在提交订单...', { icon: '📝' })
     } catch (e) {
       console.error(e)
-      toast.error('Failed to send order')
+      toast.error('发送订单失败')
     }
   }
 
   const switchUser = (username: string) => {
     if (!wsRef.current || wsRef.current.readyState !== WebSocket.OPEN) {
       console.warn('WS not connected, cannot switch user')
-      toast.error('Not connected to server')
+      toast.error('未连接到服务器')
       return
     }
     try {
       wsRef.current.send(JSON.stringify({ type: 'switch_user', username }))
     } catch (e) {
       console.error(e)
-      toast.error('Failed to switch user')
+      toast.error('切换用户失败')
     }
   }
 
   const switchAccount = (accountId: number) => {
     if (!wsRef.current || wsRef.current.readyState !== WebSocket.OPEN) {
       console.warn('WS not connected, cannot switch account')
-      toast.error('Not connected to server')
+      toast.error('未连接到服务器')
       return
     }
     try {
       wsRef.current.send(JSON.stringify({ type: 'switch_account', account_id: accountId }))
     } catch (e) {
       console.error(e)
-      toast.error('Failed to switch AI trader')
+      toast.error('切换AI交易员失败')
     }
   }
 
@@ -616,7 +616,7 @@ function App() {
     positions_value: 0
   } : null)
 
-  if (!user || !account || (!effectiveOverview && tradingMode === 'paper')) return <div className="p-8">Connecting to trading server...</div>
+  if (!user || !account || (!effectiveOverview && tradingMode === 'paper')) return <div className="p-8">正在连接到交易服务器...</div>
 
   const renderMainContent = () => {
     const refreshData = () => {

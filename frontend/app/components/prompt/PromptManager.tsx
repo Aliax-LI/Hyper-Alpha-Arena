@@ -120,7 +120,7 @@ export default function PromptManager() {
       }
     } catch (err) {
       console.error(err)
-      toast.error(err instanceof Error ? err.message : 'Failed to load prompt templates')
+      toast.error(err instanceof Error ? err.message : '加载提示词模板失败')
     } finally {
       setLoading(false)
     }
@@ -133,7 +133,7 @@ export default function PromptManager() {
       setAccounts(list)
     } catch (err) {
       console.error(err)
-      toast.error(err instanceof Error ? err.message : 'Failed to load AI traders')
+      toast.error(err instanceof Error ? err.message : '加载AI交易员失败')
     } finally {
       setAccountsLoading(false)
     }
@@ -180,10 +180,10 @@ export default function PromptManager() {
             : tpl,
         ),
       )
-      toast.success('Prompt template saved')
+      toast.success('提示词模板已保存')
     } catch (err) {
       console.error(err)
-      toast.error(err instanceof Error ? err.message : 'Failed to save prompt template')
+      toast.error(err instanceof Error ? err.message : '保存提示词模板失败')
     } finally {
       setSaving(false)
     }
@@ -191,7 +191,7 @@ export default function PromptManager() {
 
   const handleCreateTemplate = async () => {
     if (!newTemplateName.trim()) {
-      toast.error('Please enter a template name')
+      toast.error('请输入模板名称')
       return
     }
 
@@ -212,10 +212,10 @@ export default function PromptManager() {
       setNewTemplateDialogOpen(false)
       setNewTemplateName('')
       setNewTemplateDescription('')
-      toast.success('Template created')
+      toast.success('模板已创建')
     } catch (err) {
       console.error(err)
-      toast.error(err instanceof Error ? err.message : 'Failed to create template')
+      toast.error(err instanceof Error ? err.message : '创建模板失败')
     } finally {
       setCreating(false)
     }
@@ -239,10 +239,10 @@ export default function PromptManager() {
 
       setCopyDialogOpen(false)
       setCopyName('')
-      toast.success('Template copied')
+      toast.success('模板已复制')
     } catch (err) {
       console.error(err)
-      toast.error(err instanceof Error ? err.message : 'Failed to copy template')
+      toast.error(err instanceof Error ? err.message : '复制模板失败')
     } finally {
       setCopying(false)
     }
@@ -252,7 +252,7 @@ export default function PromptManager() {
     if (!selectedTemplate) return
 
     if (selectedTemplate.isSystem === 'true') {
-      toast.error('Cannot delete system templates')
+      toast.error('无法删除系统模板')
       return
     }
 
@@ -278,20 +278,20 @@ export default function PromptManager() {
         setDescriptionDraft('')
       }
 
-      toast.success('Template deleted')
+      toast.success('模板已删除')
     } catch (err) {
       console.error(err)
-      toast.error(err instanceof Error ? err.message : 'Failed to delete template')
+      toast.error(err instanceof Error ? err.message : '删除模板失败')
     }
   }
 
   const handleBindingSubmit = async () => {
     if (!bindingForm.accountId) {
-      toast.error('Please select an AI trader')
+      toast.error('请选择AI交易员')
       return
     }
     if (!bindingForm.promptTemplateId) {
-      toast.error('Please select a prompt template')
+      toast.error('请选择提示词模板')
       return
     }
 
@@ -314,10 +314,10 @@ export default function PromptManager() {
         return [...prev, payload].sort((a, b) => a.accountName.localeCompare(b.accountName))
       })
       setBindingForm(DEFAULT_BINDING_FORM)
-      toast.success('Prompt binding saved')
+      toast.success('提示词绑定已保存')
     } catch (err) {
       console.error(err)
-      toast.error(err instanceof Error ? err.message : 'Failed to save binding')
+      toast.error(err instanceof Error ? err.message : '保存绑定失败')
     } finally {
       setBindingSaving(false)
     }
@@ -327,10 +327,10 @@ export default function PromptManager() {
     try {
       await deletePromptBinding(bindingId)
       setBindings((prev) => prev.filter((item) => item.id !== bindingId))
-      toast.success('Binding deleted')
+      toast.success('绑定已删除')
     } catch (err) {
       console.error(err)
-      toast.error(err instanceof Error ? err.message : 'Failed to delete binding')
+      toast.error(err instanceof Error ? err.message : '删除绑定失败')
     }
   }
 
@@ -345,7 +345,7 @@ export default function PromptManager() {
   const handleAiWriteClick = () => {
     // Check if user is logged in
     if (!user) {
-      toast.error('Please log in to use this feature')
+      toast.error('请登录以使用此功能')
       return
     }
 
@@ -373,7 +373,7 @@ export default function PromptManager() {
         setVariablesRefContent(data.content)
       } catch (err) {
         console.error(err)
-        toast.error('Failed to load variables reference')
+        toast.error('加载变量参考失败')
       } finally {
         setVariablesRefLoading(false)
       }
@@ -404,13 +404,13 @@ export default function PromptManager() {
             <CardHeader>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <CardTitle className="text-base">Prompt Template Editor</CardTitle>
+                  <CardTitle className="text-base">提示词模板编辑器</CardTitle>
                   <Button
                     size="sm"
                     variant="outline"
                     onClick={handleOpenVariablesRef}
                   >
-                    📖 Variables Guide
+                    📖 变量指南
                   </Button>
                 </div>
                 <div className="flex gap-2">
@@ -419,7 +419,7 @@ export default function PromptManager() {
                     variant="outline"
                     onClick={() => setNewTemplateDialogOpen(true)}
                   >
-                    ➕ New
+                    ➕ 新建
                   </Button>
                   <Button
                     size="sm"
@@ -427,7 +427,7 @@ export default function PromptManager() {
                     onClick={() => setCopyDialogOpen(true)}
                     disabled={!selectedTemplate}
                   >
-                    📋 Copy
+                    📋 复制
                   </Button>
                   {selectedTemplate && selectedTemplate.isSystem !== 'true' && (
                     <Button
@@ -436,7 +436,7 @@ export default function PromptManager() {
                       onClick={handleDeleteTemplate}
                       className="text-destructive"
                     >
-                      🗑️ Delete
+                      🗑️ 删除
                     </Button>
                   )}
                 </div>
@@ -445,14 +445,14 @@ export default function PromptManager() {
             <CardContent className="flex flex-col gap-4 h-[100%] flex-1 overflow-hidden">
               {/* Template Selection Dropdown */}
               <div>
-                <label className="text-xs uppercase text-muted-foreground">Template</label>
+                <label className="text-xs uppercase text-muted-foreground">模板</label>
                 <Select
                   value={selectedId ? String(selectedId) : ''}
                   onValueChange={handleSelectTemplate}
                   disabled={loading}
                 >
                   <SelectTrigger>
-                    <SelectValue placeholder={loading ? 'Loading...' : 'Select a template'} />
+                    <SelectValue placeholder={loading ? '加载中...' : '选择模板'} />
                   </SelectTrigger>
                   <SelectContent>
                     {templates.map((tpl) => (
@@ -461,7 +461,7 @@ export default function PromptManager() {
                           <span className="font-semibold">
                             {tpl.name}
                             {tpl.isSystem === 'true' && (
-                              <span className="ml-2 text-xs text-muted-foreground">[System]</span>
+                              <span className="ml-2 text-xs text-muted-foreground">[系统]</span>
                             )}
                           </span>
                           <span className="text-xs text-muted-foreground">{tpl.key}</span>
@@ -474,29 +474,29 @@ export default function PromptManager() {
 
               {/* Name Input */}
               <div>
-                <label className="text-xs uppercase text-muted-foreground">Template Name</label>
+                <label className="text-xs uppercase text-muted-foreground">模板名称</label>
                 <Input
                   value={nameDraft}
                   onChange={(event) => setNameDraft(event.target.value)}
-                  placeholder="Template name"
+                  placeholder="模板名称"
                   disabled={!selectedTemplate || saving}
                 />
               </div>
 
               {/* Description Input */}
               <div>
-                <label className="text-xs uppercase text-muted-foreground">Description</label>
+                <label className="text-xs uppercase text-muted-foreground">描述</label>
                 <Input
                   value={descriptionDraft}
                   onChange={(event) => setDescriptionDraft(event.target.value)}
-                  placeholder="Prompt description"
+                  placeholder="提示词描述"
                   disabled={!selectedTemplate || saving}
                 />
               </div>
 
               {/* Template Text Area */}
               <div className="flex-1 flex flex-col overflow-hidden">
-                <label className="text-xs uppercase text-muted-foreground mb-2">Template Text</label>
+                <label className="text-xs uppercase text-muted-foreground mb-2">模板文本</label>
                 <textarea
                   className="flex-1 w-full rounded-md border bg-background p-3 font-mono text-sm leading-relaxed focus:outline-none focus:ring-1 focus:ring-ring"
                   value={templateDraft}
@@ -513,19 +513,19 @@ export default function PromptManager() {
                     disabled={!selectedTemplate || saving}
                     className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white border-0 shadow-lg hover:shadow-xl transition-all"
                   >
-                    ✨ AI Write Strategy Prompt
+                    ✨ AI编写策略提示词
                   </Button>
                   <Button
                     variant="outline"
                     onClick={() => setPreviewDialogOpen(true)}
                     disabled={!selectedTemplate || saving}
                   >
-                    💡 Preview Filled
+                    💡 预览填充
                   </Button>
                 </div>
                 <div className="flex gap-2">
                   <Button onClick={handleSaveTemplate} disabled={!selectedTemplate || saving}>
-                    Save Template
+                    保存模板
                   </Button>
                 </div>
               </div>
@@ -536,7 +536,7 @@ export default function PromptManager() {
         {/* RIGHT COLUMN - Binding Management */}
         <Card className="flex flex-col w-full lg:w-[40rem] flex-shrink-0 overflow-hidden">
           <CardHeader>
-            <CardTitle className="text-base">Account Prompt Bindings</CardTitle>
+            <CardTitle className="text-base">账户提示词绑定</CardTitle>
           </CardHeader>
           <CardContent className="flex-1 flex flex-col gap-6">
             {/* Bindings Table */}
@@ -544,10 +544,10 @@ export default function PromptManager() {
               <table className="min-w-full text-sm">
                 <thead className="text-left text-muted-foreground">
                   <tr>
-                    <th className="py-2 pr-4">Account</th>
-                    <th className="py-2 pr-4">Model</th>
-                    <th className="py-2 pr-4">Template</th>
-                    <th className="py-2 pr-4 text-right">Actions</th>
+                    <th className="py-2 pr-4">账户</th>
+                    <th className="py-2 pr-4">模型</th>
+                    <th className="py-2 pr-4">模板</th>
+                    <th className="py-2 pr-4 text-right">操作</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -564,7 +564,7 @@ export default function PromptManager() {
                           size="sm"
                           onClick={() => handleEditBinding(binding)}
                         >
-                          Edit
+                          编辑
                         </Button>
                         <Button
                           variant="ghost"
@@ -572,7 +572,7 @@ export default function PromptManager() {
                           className="text-destructive"
                           onClick={() => handleDeleteBinding(binding.id)}
                         >
-                          Delete
+                          删除
                         </Button>
                       </td>
                     </tr>
@@ -580,7 +580,7 @@ export default function PromptManager() {
                   {bindings.length === 0 && (
                     <tr>
                       <td colSpan={4} className="py-4 text-center text-muted-foreground">
-                        No prompt bindings configured.
+                        未配置提示词绑定。
                       </td>
                     </tr>
                   )}
@@ -593,7 +593,7 @@ export default function PromptManager() {
               <div className="grid grid-cols-1 gap-3">
                 <div>
                   <label className="text-xs uppercase text-muted-foreground">
-                    AI Trader
+                    AI交易员
                   </label>
                   <Select
                     value={
@@ -608,7 +608,7 @@ export default function PromptManager() {
                     disabled={accountsLoading}
                   >
                     <SelectTrigger>
-                      <SelectValue placeholder={accountsLoading ? 'Loading...' : 'Select'} />
+                      <SelectValue placeholder={accountsLoading ? '加载中...' : '选择'} />
                     </SelectTrigger>
                     <SelectContent>
                       {accountOptions.map((account) => (
@@ -621,7 +621,7 @@ export default function PromptManager() {
                   </Select>
                 </div>
                 <div>
-                  <label className="text-xs uppercase text-muted-foreground">Template</label>
+                  <label className="text-xs uppercase text-muted-foreground">模板</label>
                   <Select
                     value={
                       bindingForm.promptTemplateId !== undefined
@@ -636,7 +636,7 @@ export default function PromptManager() {
                     }
                   >
                     <SelectTrigger>
-                      <SelectValue placeholder="Select" />
+                      <SelectValue placeholder="选择" />
                     </SelectTrigger>
                     <SelectContent>
                       {templates.map((tpl) => (
@@ -655,10 +655,10 @@ export default function PromptManager() {
                   onClick={() => setBindingForm(DEFAULT_BINDING_FORM)}
                   disabled={bindingSaving}
                 >
-                  Reset
+                  重置
                 </Button>
                 <Button onClick={handleBindingSubmit} disabled={bindingSaving}>
-                  Save Binding
+                  保存绑定
                 </Button>
               </div>
             </div>
@@ -682,36 +682,35 @@ export default function PromptManager() {
       <Dialog open={newTemplateDialogOpen} onOpenChange={setNewTemplateDialogOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Create New Template</DialogTitle>
+            <DialogTitle>创建新模板</DialogTitle>
             <DialogDescription>
-              Create a new prompt template from scratch. It will be initialized with the default
-              template content.
+              从头创建新的提示词模板。它将使用默认模板内容进行初始化。
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4 py-4">
             <div>
-              <label className="text-sm font-medium">Template Name</label>
+              <label className="text-sm font-medium">模板名称</label>
               <Input
                 value={newTemplateName}
                 onChange={(e) => setNewTemplateName(e.target.value)}
-                placeholder="My Custom Template"
+                placeholder="我的自定义模板"
               />
             </div>
             <div>
-              <label className="text-sm font-medium">Description (Optional)</label>
+              <label className="text-sm font-medium">描述（可选）</label>
               <Input
                 value={newTemplateDescription}
                 onChange={(e) => setNewTemplateDescription(e.target.value)}
-                placeholder="Description of this template"
+                placeholder="此模板的描述"
               />
             </div>
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setNewTemplateDialogOpen(false)}>
-              Cancel
+              取消
             </Button>
             <Button onClick={handleCreateTemplate} disabled={creating}>
-              Create
+              创建
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -721,28 +720,27 @@ export default function PromptManager() {
       <Dialog open={copyDialogOpen} onOpenChange={setCopyDialogOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Copy Template</DialogTitle>
+            <DialogTitle>复制模板</DialogTitle>
             <DialogDescription>
-              Create a copy of "{selectedTemplate?.name}". You can specify a new name or leave
-              blank to auto-generate.
+              创建"{selectedTemplate?.name}"的副本。您可以指定新名称或留空以自动生成。
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4 py-4">
             <div>
-              <label className="text-sm font-medium">New Name (Optional)</label>
+              <label className="text-sm font-medium">新名称（可选）</label>
               <Input
                 value={copyName}
                 onChange={(e) => setCopyName(e.target.value)}
-                placeholder={`${selectedTemplate?.name} (Copy)`}
+                placeholder={`${selectedTemplate?.name} (副本)`}
               />
             </div>
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setCopyDialogOpen(false)}>
-              Cancel
+              取消
             </Button>
             <Button onClick={handleCopyTemplate} disabled={copying}>
-              Copy
+              复制
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -764,17 +762,17 @@ export default function PromptManager() {
         isOpen={premiumModalOpen}
         onClose={() => setPremiumModalOpen(false)}
         onSubscribe={handleSubscribe}
-        featureName="AI Strategy Prompt Generator"
-        description="Let AI help you write professional trading strategy prompts with natural language conversation."
+        featureName="AI策略提示词生成器"
+        description="让AI通过自然语言对话帮助您编写专业的交易策略提示词。"
       />
 
       {/* Variables Reference Modal */}
       <Dialog open={variablesRefModalOpen} onOpenChange={setVariablesRefModalOpen}>
         <DialogContent className="max-w-5xl max-h-[80vh] overflow-hidden flex flex-col">
           <DialogHeader>
-            <DialogTitle>Strategy Variables Reference</DialogTitle>
+            <DialogTitle>策略变量参考</DialogTitle>
             <DialogDescription>
-              All available variables for prompt templates
+              提示词模板的所有可用变量
             </DialogDescription>
           </DialogHeader>
 
@@ -784,18 +782,18 @@ export default function PromptManager() {
               <div className="bg-gradient-to-b from-purple-50 to-pink-50 dark:from-purple-950/30 dark:to-pink-950/30 border border-purple-200 dark:border-purple-800 rounded-lg p-4 h-full flex flex-col">
                 <div className="text-2xl mb-3">✨</div>
                 <p className="text-sm font-medium text-foreground mb-3">
-                  Need help writing prompts?
+                  需要帮助编写提示词？
                 </p>
                 <p className="text-xs text-muted-foreground mb-3">
-                  Try <span className="font-semibold text-purple-600 dark:text-purple-400">AI Prompt Generation</span> to create professional trading strategies.
+                  尝试使用 <span className="font-semibold text-purple-600 dark:text-purple-400">AI提示词生成</span> 来创建专业的交易策略。
                 </p>
                 <div className="text-xs text-muted-foreground space-y-1 mb-4">
-                  <p className="font-medium">AI will help you:</p>
+                  <p className="font-medium">AI将帮助您：</p>
                   <ul className="list-disc list-inside space-y-0.5 text-[11px]">
-                    <li>Generate optimized prompts</li>
-                    <li>Select appropriate variables</li>
-                    <li>Add risk management</li>
-                    <li>Refine via conversation</li>
+                    <li>生成优化的提示词</li>
+                    <li>选择适当的变量</li>
+                    <li>添加风险管理</li>
+                    <li>通过对话进行优化</li>
                   </ul>
                 </div>
                 <Button
@@ -806,10 +804,10 @@ export default function PromptManager() {
                   }}
                   className="w-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white border-0 shadow-md hover:shadow-lg transition-all text-xs"
                 >
-                  ✨ Try AI Write
+                  ✨ 尝试AI编写
                 </Button>
                 <p className="text-[10px] text-muted-foreground mt-2 text-center">
-                  Premium feature
+                  高级功能
                 </p>
               </div>
             </div>
@@ -818,7 +816,7 @@ export default function PromptManager() {
             <ScrollArea className="flex-1 pr-4">
             {variablesRefLoading ? (
               <div className="flex items-center justify-center py-8">
-                <span className="text-muted-foreground">Loading...</span>
+                <span className="text-muted-foreground">加载中...</span>
               </div>
             ) : (
               <div className="prose prose-sm dark:prose-invert max-w-none prose-headings:text-foreground prose-p:text-foreground prose-strong:text-foreground prose-code:text-primary prose-code:bg-muted prose-code:px-1 prose-code:py-0.5 prose-code:rounded prose-pre:bg-muted prose-hr:border-border">
@@ -863,7 +861,7 @@ export default function PromptManager() {
           </div>
           <DialogFooter>
             <Button onClick={() => setVariablesRefModalOpen(false)}>
-              Close
+              关闭
             </Button>
           </DialogFooter>
         </DialogContent>

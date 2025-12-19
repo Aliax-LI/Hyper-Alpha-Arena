@@ -391,19 +391,19 @@ export default function AIAnalysisPanel({
     <div className="space-y-3">
       {/* AI Trader Selection */}
       <div>
-        <label className="text-xs text-muted-foreground mb-1 block">AI Trader</label>
+        <label className="text-xs text-muted-foreground mb-1 block">AI交易员</label>
         <Select
           value={selectedTrader}
           onValueChange={setSelectedTrader}
           onOpenChange={(open) => open && fetchTraders()}
         >
           <SelectTrigger>
-            <SelectValue placeholder="Select AI Trader" />
+            <SelectValue placeholder="选择AI交易员" />
           </SelectTrigger>
           <SelectContent>
             {tradersLoading && traders.length === 0 && (
               <SelectItem value="loading" disabled>
-                Loading AI Traders...
+                正在加载AI交易员...
               </SelectItem>
             )}
             {traders.map(trader => (
@@ -413,7 +413,7 @@ export default function AIAnalysisPanel({
             ))}
             {!tradersLoading && traders.length === 0 && (
               <SelectItem value="empty" disabled>
-                No AI Traders found
+                未找到AI交易员
               </SelectItem>
             )}
           </SelectContent>
@@ -422,10 +422,10 @@ export default function AIAnalysisPanel({
 
       {/* K-line data length */}
       <div>
-        <label className="text-xs text-muted-foreground mb-1 block">K-line Data Length</label>
+        <label className="text-xs text-muted-foreground mb-1 block">K线数据长度</label>
         <Select value={klineLimit.toString()} onValueChange={(v) => setKlineLimit(parseInt(v))}>
           <SelectTrigger>
-            <SelectValue placeholder="Select length" />
+            <SelectValue placeholder="选择长度" />
           </SelectTrigger>
           <SelectContent>
             {[50, 100, 200, 500].map(len => (
@@ -435,12 +435,12 @@ export default function AIAnalysisPanel({
             ))}
           </SelectContent>
         </Select>
-        <p className="text-[11px] text-muted-foreground mt-1">More candles give AI more context (500 may be slower).</p>
+        <p className="text-[11px] text-muted-foreground mt-1">更多K线数据可为AI提供更多上下文（500条可能较慢）。</p>
       </div>
 
       {/* Selected Indicators hint */}
       <div className="space-y-1">
-        <div className="text-xs text-muted-foreground">Indicators Included</div>
+        <div className="text-xs text-muted-foreground">已包含指标</div>
         {selectedIndicators.length > 0 ? (
           <div className="flex flex-wrap gap-1">
             {selectedIndicators.map((ind) => (
@@ -451,14 +451,14 @@ export default function AIAnalysisPanel({
           </div>
         ) : (
           <p className="text-[11px] text-muted-foreground">
-            Select indicators in "Technical Indicators" to include them in AI analysis.
+            在"技术指标"中选择指标以将其包含在AI分析中。
           </p>
         )}
       </div>
 
       {/* Selected Market Flow Indicators hint */}
       <div className="space-y-1">
-        <div className="text-xs text-muted-foreground">Market Flow Included</div>
+        <div className="text-xs text-muted-foreground">已包含市场流量</div>
         {selectedFlowIndicators.length > 0 ? (
           <div className="flex flex-wrap gap-1">
             {selectedFlowIndicators.map((key) => (
@@ -523,11 +523,11 @@ export default function AIAnalysisPanel({
                       <span className="text-muted-foreground">{side} {size}</span>
                     </div>
                     <div className="flex justify-between text-muted-foreground">
-                      <span>Value: {value}</span>
+                      <span>价值: {value}</span>
                       <span>{leverage ? `${leverage}x` : ''}</span>
                     </div>
                     <div className="flex justify-between text-muted-foreground">
-                      <span>PnL: {pnl}</span>
+                      <span>盈亏: {pnl}</span>
                       <span>{pnlPct !== null && pnlPct !== undefined ? `(${pnlPct}%)` : ''}</span>
                     </div>
                   </div>
@@ -540,9 +540,9 @@ export default function AIAnalysisPanel({
 
       {/* Custom Question */}
       <div>
-        <label className="text-xs text-muted-foreground mb-1 block">Custom Question (Optional)</label>
+        <label className="text-xs text-muted-foreground mb-1 block">自定义问题（可选）</label>
         <Textarea
-          placeholder="e.g., Should I go long now? Where are the support levels?"
+          placeholder="例如：我现在应该做多吗？支撑位在哪里？"
           value={userMessage}
           onChange={(e) => setUserMessage(e.target.value)}
           rows={3}
@@ -560,10 +560,10 @@ export default function AIAnalysisPanel({
         {loading ? (
           <div className="flex items-center gap-2">
             <PacmanLoader className="w-4 h-4" />
-            Analyzing...
+            正在分析...
           </div>
         ) : (
-          'AI Analysis'
+          'AI分析'
         )}
       </Button>
 

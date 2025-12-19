@@ -33,7 +33,7 @@ interface HeaderProps {
   showAccountSelector?: boolean
 }
 
-export default function Header({ title = 'Hyper Alpha Arena', currentAccount, showAccountSelector = false }: HeaderProps) {
+export default function Header({ title = '超级阿尔法竞技场', currentAccount, showAccountSelector = false }: HeaderProps) {
   const { user, loading, authEnabled, membership, logout } = useAuth()
   const currentExchangeInfo = useCurrentExchangeInfo()
   const [isExchangeModalOpen, setIsExchangeModalOpen] = useState(false)
@@ -84,7 +84,7 @@ export default function Header({ title = 'Hyper Alpha Arena', currentAccount, sh
             className="px-3 py-2 text-sm font-medium"
           >
             <span className="mr-2">🔥</span>
-            Exchanges:
+            交易所:
             <span className="ml-1 mr-1">
               <ExchangeIcon exchangeId={currentExchangeInfo.id} size={16} />
             </span>
@@ -92,7 +92,7 @@ export default function Header({ title = 'Hyper Alpha Arena', currentAccount, sh
             <ChevronDown className="ml-2 h-3 w-3" />
           </Button>
           {currentExchangeInfo.id === 'hyperliquid' && !isVipMember && (
-            <span className="text-xs text-muted-foreground ml-2">Subscribe to Premium for service fee 50% off.</span>
+            <span className="text-xs text-muted-foreground ml-2">订阅高级版可享受服务费5折优惠。</span>
           )}
         </div>
 
@@ -144,17 +144,17 @@ export default function Header({ title = 'Hyper Alpha Arena', currentAccount, sh
                       <DropdownMenuItem className="cursor-default">
                         <img src="/static/vip_logo.png" alt="VIP" className="mr-2 h-4 w-4" />
                         <div className="flex flex-col">
-                          <span className="text-sm font-medium text-yellow-600">VIP Member</span>
+                          <span className="text-sm font-medium text-yellow-600">VIP会员</span>
                           <span className="text-xs text-muted-foreground">
-                            {membership.planKey === 'yearly' ? 'Yearly Plan' : 'Monthly Plan'}
-                            {membership.currentPeriodEnd && ` • Expires ${formatExpiryDate(membership.currentPeriodEnd)}`}
+                            {membership.planKey === 'yearly' ? '年付计划' : '月付计划'}
+                            {membership.currentPeriodEnd && ` • 到期时间 ${formatExpiryDate(membership.currentPeriodEnd)}`}
                           </span>
                         </div>
                       </DropdownMenuItem>
                     ) : (
                       <DropdownMenuItem onClick={openPricingPage}>
                         <img src="/static/vip_no.png" alt="Upgrade" className="mr-2 h-4 w-4" />
-                        <span>Upgrade to VIP</span>
+                        <span>升级至VIP</span>
                         <ExternalLink className="ml-auto h-3 w-3" />
                       </DropdownMenuItem>
                     )}
@@ -162,11 +162,11 @@ export default function Header({ title = 'Hyper Alpha Arena', currentAccount, sh
                     <DropdownMenuSeparator />
                     <DropdownMenuItem onClick={() => window.open('https://account.akooi.com/account', '_blank')}>
                       <UserCog className="mr-2 h-4 w-4" />
-                      <span>My Account</span>
+                      <span>我的账户</span>
                     </DropdownMenuItem>
                     <DropdownMenuItem onClick={logout}>
                       <LogOut className="mr-2 h-4 w-4" />
-                      <span>Sign Out</span>
+                      <span>退出登录</span>
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
@@ -176,7 +176,7 @@ export default function Header({ title = 'Hyper Alpha Arena', currentAccount, sh
                   size="sm"
                   className="px-4 py-2 text-sm font-medium"
                 >
-                  Sign Up
+                  注册
                 </Button>
               )}
             </>

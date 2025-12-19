@@ -121,25 +121,25 @@ export default function ComprehensiveView({
       <div className="h-full flex items-center justify-center">
         <Card className="max-w-md">
           <CardHeader>
-            <CardTitle>Welcome to Hyper Alpha Arena</CardTitle>
+            <CardTitle>欢迎使用超级阿尔法竞技场</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <p className="text-muted-foreground">
-              Get started by creating your first AI trader to begin automated crypto trading.
+              通过创建您的第一个AI交易员来开始自动化加密货币交易。
             </p>
             <div className="flex gap-2">
               <Button
                 onClick={() => onPageChange?.('trader-management')}
                 className="flex-1"
               >
-                Setup AI Trader
+                设置AI交易员
               </Button>
               <Button
                 variant="outline"
                 onClick={() => setShowWelcome(false)}
                 className="flex-1"
               >
-                Skip
+                跳过
               </Button>
             </div>
           </CardContent>

@@ -64,14 +64,14 @@ export default function Sidebar({ currentPage = 'comprehensive', onPageChange, o
   const communityLink = 'https://t.me/+RqxjT7Gttm9hOGEx'
 
   const desktopNav = [
-    { label: 'Dashboard', page: 'comprehensive', icon: BarChart3 },
-    { label: 'AI Trader', page: 'trader-management', icon: AITraderIcon },
-    { label: 'Prompts', page: 'prompt-management', icon: NotebookPen },
-    { label: 'Signals', page: 'signal-management', icon: SignalIcon },
-    { label: 'Manual Trading', page: 'hyperliquid', icon: Coins },
-    { label: 'K-Lines', page: 'klines', icon: KLinesIcon },
-    { label: 'Premium', page: 'premium-features', icon: PremiumIcon },
-    { label: 'System Logs', page: 'system-logs', icon: FileText },
+    { label: '仪表盘', page: 'comprehensive', icon: BarChart3 },
+    { label: 'AI交易员', page: 'trader-management', icon: AITraderIcon },
+    { label: '提示词', page: 'prompt-management', icon: NotebookPen },
+    { label: '信号', page: 'signal-management', icon: SignalIcon },
+    { label: '手动交易', page: 'hyperliquid', icon: Coins },
+    { label: 'K线', page: 'klines', icon: KLinesIcon },
+    { label: '高级功能', page: 'premium-features', icon: PremiumIcon },
+    { label: '系统日志', page: 'system-logs', icon: FileText },
   ] as const
 
   return (
@@ -103,7 +103,7 @@ export default function Sidebar({ currentPage = 'comprehensive', onPageChange, o
             title="How to Use"
           >
             <HowToUseIcon className="w-5 h-5 flex-shrink-0" />
-            <span>How to Use</span>
+            <span>使用指南</span>
           </button>
 
           <button
@@ -112,7 +112,7 @@ export default function Sidebar({ currentPage = 'comprehensive', onPageChange, o
             title="Telegram Community"
           >
             <CommunityIcon className="w-5 h-5 flex-shrink-0" />
-            <span>Community</span>
+            <span>社区</span>
           </button>
         </nav>
 
@@ -128,7 +128,7 @@ export default function Sidebar({ currentPage = 'comprehensive', onPageChange, o
             title="Dashboard"
           >
             <BarChart3 className="w-5 h-5" />
-            <span className="text-xs mt-1">Dashboard</span>
+            <span className="text-xs mt-1">仪表盘</span>
           </button>
           <button
             className={`flex flex-col items-center justify-center w-12 h-12 rounded-lg transition-colors ${
@@ -140,7 +140,7 @@ export default function Sidebar({ currentPage = 'comprehensive', onPageChange, o
             title="AI Trader"
           >
             <AITraderIcon className="w-5 h-5" />
-            <span className="text-xs mt-1">AI Trader</span>
+            <span className="text-xs mt-1">AI交易员</span>
           </button>
           <button
             className={`flex flex-col items-center justify-center w-12 h-12 rounded-lg transition-colors ${
@@ -152,7 +152,7 @@ export default function Sidebar({ currentPage = 'comprehensive', onPageChange, o
             title="Manual Trading"
           >
             <Coins className="w-5 h-5" />
-            <span className="text-xs mt-1">Manual</span>
+            <span className="text-xs mt-1">手动</span>
           </button>
           <button
             className={`flex flex-col items-center justify-center w-12 h-12 rounded-lg transition-colors ${
@@ -164,7 +164,7 @@ export default function Sidebar({ currentPage = 'comprehensive', onPageChange, o
             title="K-Lines"
           >
             <KLinesIcon className="w-5 h-5" />
-            <span className="text-xs mt-1">K-Lines</span>
+            <span className="text-xs mt-1">K线</span>
           </button>
           <button
             className={`flex flex-col items-center justify-center w-12 h-12 rounded-lg transition-colors ${
@@ -176,7 +176,7 @@ export default function Sidebar({ currentPage = 'comprehensive', onPageChange, o
             title="Premium"
           >
             <PremiumIcon className="w-5 h-5" />
-            <span className="text-xs mt-1">Premium</span>
+            <span className="text-xs mt-1">高级</span>
           </button>
         </nav>
       </aside>

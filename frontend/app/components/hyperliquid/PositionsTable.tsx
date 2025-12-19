@@ -100,7 +100,7 @@ export default function PositionsTable({
       setTotalPnl(total);
     } catch (error: any) {
       console.error('Failed to load positions:', error);
-      toast.error('Failed to load positions');
+      toast.error('加载持仓失败');
     } finally {
       setLoading(false);
     }
@@ -115,7 +115,7 @@ export default function PositionsTable({
       const executionPrice = marketPrice || position.entryPx || 0;
 
       if (!executionPrice || executionPrice <= 0) {
-        throw new Error('Unable to determine market price for closing the position');
+        throw new Error('无法确定平仓的市场价格');
       }
 
       await placeManualOrder(accountId, {
@@ -129,7 +129,7 @@ export default function PositionsTable({
         environment,
       });
 
-      toast.success(`Closed ${position.side} position for ${position.coin}`);
+      toast.success(`已平仓 ${position.coin} 的${position.side === 'LONG' ? '多头' : '空头'}持仓`);
       await loadPositions();
 
       if (onPositionClosed) {
@@ -137,7 +137,7 @@ export default function PositionsTable({
       }
     } catch (error: any) {
       console.error('Failed to close position:', error);
-      toast.error(error.message || 'Failed to close position');
+      toast.error(error.message || '平仓失败');
     } finally {
       setClosingPositionId(null);
     }
@@ -149,7 +149,7 @@ export default function PositionsTable({
     <Card className={cn('p-6 space-y-4 h-full flex flex-col', className)}>
       <div className="flex items-center justify-between">
         <div className="space-y-1">
-          <h2 className="text-xl font-bold">Open Positions</h2>
+          <h2 className="text-xl font-bold">持仓</h2>
           <p className="text-sm text-gray-500">
             Hyperliquid {environment.charAt(0).toUpperCase() + environment.slice(1)}
           </p>
@@ -157,14 +157,14 @@ export default function PositionsTable({
 
         <div className="flex items-center space-x-4">
           <div className="text-right">
-            <p className="text-sm text-gray-600">Total Unrealized P&L</p>
+            <p className="text-sm text-gray-600">总未实现盈亏</p>
             <p className={`text-lg font-bold ${pnlFormatted.color}`}>
               {pnlFormatted.icon} ${pnlFormatted.value}
             </p>
           </div>
           {lastUpdated && (
             <div className="text-xs text-gray-400 text-right">
-              Last update: {formatTime(lastUpdated)}
+              最后更新: {formatTime(lastUpdated)}
             </div>
           )}
 
@@ -183,9 +183,9 @@ export default function PositionsTable({
 
       {positions.length === 0 ? (
         <div className="flex-1 flex flex-col items-center justify-center text-center py-12">
-          <p className="text-gray-500">No open positions</p>
+          <p className="text-gray-500">无持仓</p>
           <p className="text-sm text-gray-400 mt-2">
-            Positions will appear here after placing orders
+            下单后持仓将显示在这里
           </p>
         </div>
       ) : (
@@ -193,16 +193,16 @@ export default function PositionsTable({
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Symbol</TableHead>
-                <TableHead>Type</TableHead>
-                <TableHead className="text-right">Size</TableHead>
-                <TableHead className="text-right">Entry</TableHead>
-                <TableHead className="text-right">Mark</TableHead>
-                <TableHead className="text-right">Value</TableHead>
-                <TableHead className="text-right">Unrealized P&L</TableHead>
-                <TableHead className="text-right">Liq. Price</TableHead>
-                <TableHead className="text-center">Leverage</TableHead>
-                <TableHead className="text-center">Actions</TableHead>
+                <TableHead>交易对</TableHead>
+                <TableHead>类型</TableHead>
+                <TableHead className="text-right">数量</TableHead>
+                <TableHead className="text-right">开仓价</TableHead>
+                <TableHead className="text-right">标记价</TableHead>
+                <TableHead className="text-right">价值</TableHead>
+                <TableHead className="text-right">未实现盈亏</TableHead>
+                <TableHead className="text-right">清算价</TableHead>
+                <TableHead className="text-center">杠杆</TableHead>
+                <TableHead className="text-center">操作</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>

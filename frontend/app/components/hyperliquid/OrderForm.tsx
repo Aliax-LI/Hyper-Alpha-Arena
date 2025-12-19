@@ -155,22 +155,22 @@ export default function OrderForm({
     e.preventDefault();
 
     if (!size || parseFloat(size) <= 0) {
-      toast.error('Please enter a valid size');
+      toast.error('请输入有效的数量');
       return;
     }
 
     if (!price || parseFloat(price) <= 0) {
-      toast.error('Please enter a valid price');
+      toast.error('请输入有效的价格');
       return;
     }
 
     if (side !== 'close' && leverage > maxLeverage) {
-      toast.error(`Leverage cannot exceed ${maxLeverage}x`);
+      toast.error(`杠杆不能超过${maxLeverage}倍`);
       return;
     }
 
     if (side === 'close' && !getCurrentPosition()) {
-      toast.error(`No position found for ${symbol}`);
+      toast.error(`未找到${symbol}的持仓`);
       return;
     }
 
@@ -211,20 +211,20 @@ export default function OrderForm({
 
       if (status === 'filled') {
         toast.success(
-          `Order Filled! ${side.toUpperCase()} ${size} ${symbol}${priceText}`
+          `订单已成交！${side === 'long' ? '做多' : side === 'short' ? '做空' : '平仓'} ${size} ${symbol}${priceText}`
         );
       } else if (status === 'resting') {
         toast.success(
-          `Order Placed! ${side.toUpperCase()} ${size} ${symbol}${priceText} (waiting to fill)`
+          `订单已提交！${side === 'long' ? '做多' : side === 'short' ? '做空' : '平仓'} ${size} ${symbol}${priceText}（等待成交）`
         );
       } else if (status === 'error') {
         toast.error(
-          `Order failed: ${orderResult.error || 'Unknown error'}`
+          `订单失败：${orderResult.error || '未知错误'}`
         );
       } else {
         // 未知状态，显示为错误
         toast.error(
-          `Order failed: Unknown status (${status})`
+          `订单失败：未知状态（${status}）`
         );
       }
 
@@ -244,7 +244,7 @@ export default function OrderForm({
       }
     } catch (error: any) {
       console.error('Failed to place order:', error);
-      toast.error(error.message || 'Failed to place order');
+      toast.error(error.message || '提交订单失败');
     } finally {
       setLoading(false);
     }
@@ -274,16 +274,16 @@ export default function OrderForm({
     <Card className="p-6">
       <form onSubmit={handleSubmit} className="space-y-6">
         <div className="space-y-2">
-          <h2 className="text-xl font-bold">Place Hyperliquid Order (Manual)</h2>
+          <h2 className="text-xl font-bold">提交Hyperliquid订单（手动）</h2>
           <p className="text-sm text-gray-500">
-            Manual order placement for perpetual contracts
+            永续合约的手动订单提交
           </p>
         </div>
 
         {/* Symbol Selector */}
         <div className="space-y-2">
           <label htmlFor="symbol" className="block text-sm font-medium">
-            Symbol
+            交易对
           </label>
           <Select value={symbol} onValueChange={setSymbol}>
             <SelectTrigger>
@@ -301,7 +301,7 @@ export default function OrderForm({
 
         {/* Side Selector */}
         <div className="space-y-2">
-          <label className="block text-sm font-medium">Side</label>
+          <label className="block text-sm font-medium">方向</label>
           <div className="grid grid-cols-3 gap-2">
             <Button
               type="button"
@@ -310,7 +310,7 @@ export default function OrderForm({
               className={side === 'long' ? 'bg-green-600 hover:bg-green-700' : ''}
             >
               <TrendingUp className="w-4 h-4 mr-1" />
-              Long
+              做多
             </Button>
             <Button
               type="button"
@@ -319,7 +319,7 @@ export default function OrderForm({
               className={side === 'short' ? 'bg-red-600 hover:bg-red-700' : ''}
             >
               <TrendingDown className="w-4 h-4 mr-1" />
-              Short
+              做空
             </Button>
             {/* Removed: Close Position button - use PositionsTable for closing positions */}
             {/* <Button
@@ -335,7 +335,7 @@ export default function OrderForm({
         {/* Time In Force */}
         <div className="space-y-2">
           <label htmlFor="timeInForce" className="block text-sm font-medium">
-            Time In Force
+            订单类型
           </label>
           <Select value={timeInForce} onValueChange={(value: TimeInForce) => setTimeInForce(value)}>
             <SelectTrigger id="timeInForce">
@@ -344,20 +344,20 @@ export default function OrderForm({
             <SelectContent>
               <SelectItem value="Ioc">
                 <div className="flex flex-col items-start">
-                  <span className="font-medium">Ioc (Recommended)</span>
-                  <span className="text-xs text-gray-500">Immediate or Cancel - executes like market order</span>
+                  <span className="font-medium">Ioc（推荐）</span>
+                  <span className="text-xs text-gray-500">立即成交或取消 - 类似市价单</span>
                 </div>
               </SelectItem>
               <SelectItem value="Gtc">
                 <div className="flex flex-col items-start">
                   <span className="font-medium">Gtc</span>
-                  <span className="text-xs text-gray-500">Good Till Canceled - limit order stays on book</span>
+                  <span className="text-xs text-gray-500">撤销前有效 - 限价单保留在订单簿中</span>
                 </div>
               </SelectItem>
               <SelectItem value="Alo">
                 <div className="flex flex-col items-start">
-                  <span className="font-medium">Alo (Advanced)</span>
-                  <span className="text-xs text-gray-500">Add Liquidity Only - maker-only orders</span>
+                  <span className="font-medium">Alo（高级）</span>
+                  <span className="text-xs text-gray-500">仅添加流动性 - 仅做市订单</span>
                 </div>
               </SelectItem>
             </SelectContent>
@@ -368,7 +368,7 @@ export default function OrderForm({
         <div className="space-y-2">
           <div className="flex justify-between items-center">
             <label htmlFor="size" className="block text-sm font-medium">
-              Size
+              数量
             </label>
             {side !== 'close' && (
               <Button
@@ -378,7 +378,7 @@ export default function OrderForm({
                 onClick={handleMaxSize}
                 disabled={!balance || balance.availableBalance <= 0 || !currentPrice}
               >
-                Max
+                最大
               </Button>
             )}
             {side === 'close' && getCurrentPosition() && (
@@ -388,7 +388,7 @@ export default function OrderForm({
                 size="sm"
                 onClick={handleClosePosition}
               >
-                Full Position
+                全部持仓
               </Button>
             )}
           </div>
@@ -408,12 +408,12 @@ export default function OrderForm({
           </div>
           {side !== 'close' && !canAfford && size && parseFloat(size) > 0 && (
             <p className="text-sm text-red-600">
-              Insufficient funds, max available: {calculateMaxSize().toFixed(4)} {symbol}
+              资金不足，最大可用：{calculateMaxSize().toFixed(4)} {symbol}
             </p>
           )}
           {side === 'close' && !getCurrentPosition() && (
             <p className="text-sm text-yellow-600">
-              No {symbol} position found
+              未找到{symbol}持仓
             </p>
           )}
         </div>
@@ -423,7 +423,7 @@ export default function OrderForm({
           <div className="space-y-2">
             <div className="flex justify-between items-center">
               <label htmlFor="leverage" className="text-sm font-medium">
-                Leverage
+                杠杆
               </label>
               <span className="text-sm font-bold">{leverage}x</span>
             </div>
@@ -439,7 +439,7 @@ export default function OrderForm({
             {showLeverageWarning && (
               <div className="flex items-center space-x-2 text-yellow-600 text-sm">
                 <AlertTriangle className="w-4 h-4" />
-                <span>High leverage increases liquidation risk</span>
+                <span>高杠杆增加清算风险</span>
               </div>
             )}
           </div>
@@ -449,11 +449,11 @@ export default function OrderForm({
         <div className="space-y-2">
           <div className="flex justify-between items-center">
             <label htmlFor="price" className="block text-sm font-medium">
-              Limit Price
+              限价
             </label>
             {currentPrice > 0 && (
               <span className="text-sm text-gray-500">
-                Market: ${currentPrice.toFixed(2)}
+                市价: ${currentPrice.toFixed(2)}
               </span>
             )}
           </div>
@@ -473,9 +473,9 @@ export default function OrderForm({
           </div>
           {price && currentPrice > 0 && (
             <p className="text-sm text-gray-600">
-              {side === 'long' ? 'Buy' : 'Sell'} price is{' '}
+              {side === 'long' ? '买入' : '卖出'}价格{' '}
               {((parseFloat(price) - currentPrice) / currentPrice * 100).toFixed(2)}%{' '}
-              {parseFloat(price) > currentPrice ? 'above' : 'below'} market
+              {parseFloat(price) > currentPrice ? '高于' : '低于'}市价
             </p>
           )}
         </div>
@@ -487,7 +487,7 @@ export default function OrderForm({
             <div className="space-y-2">
               <div className="flex justify-between items-center">
                 <label htmlFor="takeProfit" className="block text-sm font-medium">
-                  Take Profit Price (Optional)
+                  止盈价格（可选）
                 </label>
                 <Button
                   type="button"
@@ -496,7 +496,7 @@ export default function OrderForm({
                   onClick={handleAutoFillTakeProfit}
                   disabled={!price && !currentPrice}
                 >
-                  Auto Fill
+                  自动填充
                 </Button>
               </div>
               <div className="relative">
@@ -514,7 +514,7 @@ export default function OrderForm({
                 </span>
               </div>
               <p className="text-xs text-gray-500">
-                Auto-fill sets +10% profit target from entry price
+                自动填充设置从开仓价+10%的利润目标
               </p>
             </div>
 
@@ -522,7 +522,7 @@ export default function OrderForm({
             <div className="space-y-2">
               <div className="flex justify-between items-center">
                 <label htmlFor="stopLoss" className="block text-sm font-medium">
-                  Stop Loss Price (Optional)
+                  止损价格（可选）
                 </label>
                 <Button
                   type="button"
@@ -531,7 +531,7 @@ export default function OrderForm({
                   onClick={handleAutoFillStopLoss}
                   disabled={!price && !currentPrice}
                 >
-                  Auto Fill
+                  自动填充
                 </Button>
               </div>
               <div className="relative">
@@ -549,7 +549,7 @@ export default function OrderForm({
                 </span>
               </div>
               <p className="text-xs text-gray-500">
-                Auto-fill sets -5% stop loss from entry price
+                自动填充设置从开仓价-5%的止损
               </p>
             </div>
           </div>
@@ -562,14 +562,14 @@ export default function OrderForm({
               <div className="flex items-center justify-between text-sm">
                 <span className="flex items-center text-gray-700">
                   <AlertTriangle className="w-4 h-4 mr-1 text-yellow-600" />
-                  Estimated Liquidation
+                  预估清算价
                 </span>
                 <span className="font-medium">${estimatedLiqPrice.toFixed(2)}</span>
               </div>
             )}
 
             <div className="flex justify-between text-sm">
-              <span className="text-gray-700">Required Margin</span>
+              <span className="text-gray-700">所需保证金</span>
               <span className={`font-medium ${canAfford ? 'text-green-600' : 'text-red-600'}`}>
                 ${requiredMargin.toFixed(2)}
               </span>
@@ -577,7 +577,7 @@ export default function OrderForm({
 
             {balance && (
               <div className="flex justify-between text-sm">
-                <span className="text-gray-700">Available Balance</span>
+                <span className="text-gray-700">可用余额</span>
                 <span className="font-medium">${balance.availableBalance.toFixed(2)}</span>
               </div>
             )}
@@ -585,7 +585,7 @@ export default function OrderForm({
             {!canAfford && (
               <div className="flex items-center space-x-2 text-red-600 text-sm pt-2">
                 <AlertTriangle className="w-4 h-4" />
-                <span>Insufficient balance for this order</span>
+                <span>此订单余额不足</span>
               </div>
             )}
           </div>
@@ -597,18 +597,18 @@ export default function OrderForm({
             {getCurrentPosition() ? (
               <>
                 <div className="flex justify-between text-sm">
-                  <span className="text-gray-700">Current Position</span>
+                  <span className="text-gray-700">当前持仓</span>
                   <span className="font-medium">
                     {Math.abs(getCurrentPosition()!.szi)} {symbol}
                     ({getCurrentPosition()!.szi > 0 ? 'LONG' : 'SHORT'})
                   </span>
                 </div>
                 <div className="flex justify-between text-sm">
-                  <span className="text-gray-700">Entry Price</span>
+                  <span className="text-gray-700">开仓价</span>
                   <span className="font-medium">${getCurrentPosition()!.entryPx.toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between text-sm">
-                  <span className="text-gray-700">Unrealized PnL</span>
+                  <span className="text-gray-700">未实现盈亏</span>
                   <span className={`font-medium ${getCurrentPosition()!.unrealizedPnl >= 0 ? 'text-green-600' : 'text-red-600'}`}>
                     ${getCurrentPosition()!.unrealizedPnl.toFixed(2)}
                   </span>
@@ -617,7 +617,7 @@ export default function OrderForm({
             ) : (
               <div className="flex items-center space-x-2 text-yellow-600 text-sm">
                 <AlertTriangle className="w-4 h-4" />
-                <span>No position found for {symbol}</span>
+                <span>未找到{symbol}持仓</span>
               </div>
             )}
           </div>
@@ -638,7 +638,7 @@ export default function OrderForm({
               setTimeInForce('Ioc');
             }}
           >
-            Cancel
+            取消
           </Button>
           <Button
             type="submit"
@@ -648,10 +648,10 @@ export default function OrderForm({
             {loading ? (
               <>
                 <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                Placing...
+                提交中...
               </>
             ) : (
-              'Place Order'
+              '提交订单'
             )}
           </Button>
         </div>

@@ -31,7 +31,7 @@ export default function BalanceCard({
     if (percent < 50) {
       return {
         color: 'bg-green-500',
-        text: 'Healthy',
+        text: '健康',
         icon: TrendingUp,
         textColor: 'text-green-600',
       } as const;
@@ -39,14 +39,14 @@ export default function BalanceCard({
     if (percent < 75) {
       return {
         color: 'bg-yellow-500',
-        text: 'Moderate',
+        text: '中等',
         icon: AlertTriangle,
         textColor: 'text-yellow-600',
       } as const;
     }
     return {
       color: 'bg-red-500',
-      text: 'High Risk',
+      text: '高风险',
       icon: AlertTriangle,
       textColor: 'text-red-600',
     } as const;
@@ -74,7 +74,7 @@ export default function BalanceCard({
     } catch (error: any) {
       console.error('Failed to load balance:', error);
       setError(error.message || 'Failed to load balance');
-      toast.error('Failed to refresh balance');
+      toast.error('刷新余额失败');
     } finally {
       if (shouldShowSpinner) {
         setIsInitialLoading(false);
@@ -97,7 +97,7 @@ export default function BalanceCard({
       <Card className="p-6">
         <div className="text-center">
           <RefreshCw className="w-8 h-8 mx-auto animate-spin text-gray-400" />
-          <p className="text-sm text-gray-500 mt-2">Loading balance...</p>
+          <p className="text-sm text-gray-500 mt-2">正在加载余额...</p>
         </div>
       </Card>
     );
@@ -107,7 +107,7 @@ export default function BalanceCard({
     return (
       <Card className="p-6">
         <div className="text-center">
-          <p className="text-gray-500">No balance data available</p>
+          <p className="text-gray-500">无余额数据</p>
         </div>
       </Card>
     );
@@ -122,7 +122,7 @@ export default function BalanceCard({
   return (
     <Card className="p-6 space-y-6">
       <div className="flex items-center justify-between">
-        <h2 className="text-xl font-bold">Hyperliquid Account Status</h2>
+        <h2 className="text-xl font-bold">Hyperliquid账户状态</h2>
         <Badge
           variant={environment === 'testnet' ? 'default' : 'destructive'}
           className="uppercase"
@@ -132,26 +132,26 @@ export default function BalanceCard({
       </div>
       {lastUpdatedLabel && (
         <div className="text-xs text-gray-400 -mt-4">
-          Last update: {lastUpdatedLabel}
+          最后更新: {lastUpdatedLabel}
         </div>
       )}
 
       {/* Balance Information */}
       <div className="space-y-3">
         <div className="flex justify-between items-center">
-          <span className="text-sm text-gray-600">Total Equity</span>
+          <span className="text-sm text-gray-600">总权益</span>
           <span className="text-xl font-bold">${balance.totalEquity.toFixed(2)} USDC</span>
         </div>
 
         <div className="flex justify-between items-center">
-          <span className="text-sm text-gray-600">Available Balance</span>
+          <span className="text-sm text-gray-600">可用余额</span>
           <span className="text-lg font-semibold text-green-600">
             ${balance.availableBalance.toFixed(2)}
           </span>
         </div>
 
         <div className="flex justify-between items-center">
-          <span className="text-sm text-gray-600">Used Margin</span>
+          <span className="text-sm text-gray-600">已用保证金</span>
           <span className="text-lg font-semibold text-gray-700">
             ${balance.usedMargin.toFixed(2)}
           </span>
@@ -160,7 +160,7 @@ export default function BalanceCard({
 
       <div className="space-y-2">
         <div className="flex justify-between items-center">
-          <span className="text-sm font-medium">Margin Usage</span>
+          <span className="text-sm font-medium">保证金使用率</span>
           <span className={`text-sm font-bold ${calculateMarginUsageColor(balance.marginUsagePercent)}`}>
             {balance.marginUsagePercent.toFixed(1)}%
           </span>

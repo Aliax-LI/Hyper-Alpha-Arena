@@ -94,7 +94,7 @@ export default function SystemLogs() {
       setLogs(data.logs || [])
     } catch (error) {
       console.error('Failed to fetch logs:', error)
-      toast.error('Failed to fetch system logs')
+      toast.error('获取系统日志失败')
     }
   }
 
@@ -128,21 +128,21 @@ export default function SystemLogs() {
       setHyperliquidStats(data.stats || null)
     } catch (error) {
       console.error('Failed to fetch Hyperliquid actions:', error)
-      toast.error('Failed to fetch Hyperliquid actions')
+      toast.error('获取Hyperliquid操作失败')
     }
   }
 
   // Clear logs
   const clearLogs = async () => {
-    if (!confirm('Are you sure you want to clear all logs?')) return
+    if (!confirm('确定要清除所有日志吗？')) return
 
     try {
       await fetch('/api/system-logs/', { method: 'DELETE' })
-      toast.success('Logs cleared')
+      toast.success('日志已清除')
       fetchLogs()
       fetchStats()
     } catch (error) {
-      toast.error('Failed to clear logs')
+      toast.error('清除日志失败')
     }
   }
 
@@ -218,11 +218,11 @@ useEffect(() => {
             }}
           >
             <RefreshCw className="w-4 h-4 mr-2" />
-            Refresh
+            刷新
           </Button>
           <Button variant="destructive" size="sm" onClick={clearLogs}>
             <Trash2 className="w-4 h-4 mr-2" />
-            Clear
+            清除
           </Button>
         </div>
       </div>
@@ -233,7 +233,7 @@ useEffect(() => {
           <Card>
             <CardHeader className="pb-2">
               <CardTitle className="text-sm font-medium text-muted-foreground">
-                Total Logs
+                总日志数
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -244,7 +244,7 @@ useEffect(() => {
           <Card>
             <CardHeader className="pb-2">
               <CardTitle className="text-sm font-medium text-muted-foreground">
-                Errors
+                错误
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -257,7 +257,7 @@ useEffect(() => {
           <Card>
             <CardHeader className="pb-2">
               <CardTitle className="text-sm font-medium text-muted-foreground">
-                Warnings
+                警告
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -270,7 +270,7 @@ useEffect(() => {
           <Card>
             <CardHeader className="pb-2">
               <CardTitle className="text-sm font-medium text-muted-foreground">
-                AI Decisions
+                AI决策
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -285,24 +285,24 @@ useEffect(() => {
       {/* Main Tabs */}
       <Tabs value={activeTab} onValueChange={setActiveTab}>
         <TabsList className="grid w-full grid-cols-3">
-          <TabsTrigger value="logs">System Logs</TabsTrigger>
-          <TabsTrigger value="sampling">Sampling Pool</TabsTrigger>
-          <TabsTrigger value="hyperliquid">Hyperliquid Actions</TabsTrigger>
+          <TabsTrigger value="logs">系统日志</TabsTrigger>
+          <TabsTrigger value="sampling">采样池</TabsTrigger>
+          <TabsTrigger value="hyperliquid">Hyperliquid操作</TabsTrigger>
         </TabsList>
 
         <TabsContent value="logs" className="space-y-4">
           {/* Filter Tabs */}
           <Card>
             <CardHeader>
-              <CardTitle>Filters</CardTitle>
+              <CardTitle>筛选器</CardTitle>
             </CardHeader>
             <CardContent>
               <Tabs value={selectedCategory} onValueChange={setSelectedCategory}>
                 <TabsList>
-                  <TabsTrigger value="all">All</TabsTrigger>
-                  <TabsTrigger value="ai_decision">AI Decisions</TabsTrigger>
-                  <TabsTrigger value="system_error">System Errors</TabsTrigger>
-                  <TabsTrigger value="price_update">Price Updates</TabsTrigger>
+                  <TabsTrigger value="all">全部</TabsTrigger>
+                  <TabsTrigger value="ai_decision">AI决策</TabsTrigger>
+                  <TabsTrigger value="system_error">系统错误</TabsTrigger>
+                  <TabsTrigger value="price_update">价格更新</TabsTrigger>
                 </TabsList>
               </Tabs>
 
@@ -312,7 +312,7 @@ useEffect(() => {
                   size="sm"
                   onClick={() => setSelectedLevel('all')}
                 >
-                  All Levels
+                  所有级别
                 </Button>
                 <Button
                   variant={selectedLevel === 'INFO' ? 'default' : 'outline'}
@@ -345,13 +345,13 @@ useEffect(() => {
           {/* Log List */}
           <Card>
             <CardHeader>
-              <CardTitle>Log Details ({logs.length})</CardTitle>
+              <CardTitle>日志详情 ({logs.length})</CardTitle>
             </CardHeader>
             <CardContent>
               <ScrollArea className="h-[600px] pr-4">
                 {logs.length === 0 ? (
                   <div className="text-center text-muted-foreground py-8">
-                    No logs found
+                    未找到日志
                   </div>
                 ) : (
                   <div className="space-y-2">
@@ -382,7 +382,7 @@ useEffect(() => {
                               {log.details && Object.keys(log.details).length > 0 && (
                                 <details className="mt-2">
                                   <summary className="text-xs text-muted-foreground cursor-pointer hover:text-foreground">
-                                    View Details
+                                    查看详情
                                   </summary>
                                   <pre className="mt-2 text-xs bg-muted p-2 rounded overflow-x-auto">
                                     {JSON.stringify(log.details, null, 2)}
@@ -471,47 +471,47 @@ useEffect(() => {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                Hyperliquid Action Summary
+                Hyperliquid操作摘要
               </CardTitle>
             </CardHeader>
             <CardContent>
               {hyperliquidStats ? (
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                   <div>
-                    <p className="text-sm text-muted-foreground">Total Requests</p>
+                    <p className="text-sm text-muted-foreground">总请求数</p>
                     <p className="text-2xl font-bold">{hyperliquidStats.total}</p>
                   </div>
                   <div>
-                    <p className="text-sm text-muted-foreground">Last 24h</p>
+                    <p className="text-sm text-muted-foreground">最近24小时</p>
                     <p className="text-2xl font-bold">{hyperliquidStats.last24h}</p>
                   </div>
                   <div>
-                    <p className="text-sm text-muted-foreground">Success</p>
+                    <p className="text-sm text-muted-foreground">成功</p>
                     <p className="text-2xl font-bold text-green-500">{hyperliquidStats.success}</p>
                   </div>
                   <div>
-                    <p className="text-sm text-muted-foreground">Errors</p>
+                    <p className="text-sm text-muted-foreground">错误</p>
                     <p className="text-2xl font-bold text-red-500">{hyperliquidStats.error}</p>
                   </div>
                 </div>
               ) : (
-                <div className="text-muted-foreground">No stats available</div>
+                <div className="text-muted-foreground">暂无统计数据</div>
               )}
             </CardContent>
           </Card>
 
           <Card>
             <CardHeader>
-              <CardTitle>Latest Actions ({hyperliquidActions.length})</CardTitle>
+              <CardTitle>最新操作 ({hyperliquidActions.length})</CardTitle>
               <p className="text-sm text-muted-foreground">
-                Request weight total: {hyperliquidStats?.request_weight_sum ?? 0}
+                请求权重总计: {hyperliquidStats?.request_weight_sum ?? 0}
               </p>
             </CardHeader>
             <CardContent>
               <ScrollArea className="h-[600px] pr-4">
                 {hyperliquidActions.length === 0 ? (
                   <div className="text-center text-muted-foreground py-8">
-                    No Hyperliquid actions recorded yet
+                    暂无Hyperliquid操作记录
                   </div>
                 ) : (
                   <div className="space-y-3">
@@ -534,22 +534,22 @@ useEffect(() => {
                         <div className="grid grid-cols-1 md:grid-cols-4 gap-2 text-sm">
                           {action.symbol && (
                             <div>
-                              <span className="text-muted-foreground">Symbol:</span> {action.symbol}
+                              <span className="text-muted-foreground">交易对:</span> {action.symbol}
                             </div>
                           )}
                           {action.side && (
                             <div>
-                              <span className="text-muted-foreground">Side:</span> {action.side.toUpperCase()}
+                              <span className="text-muted-foreground">方向:</span> {action.side.toUpperCase()}
                             </div>
                           )}
                           {action.size !== null && action.size !== undefined && (
                             <div>
-                              <span className="text-muted-foreground">Size:</span> {action.size}
+                              <span className="text-muted-foreground">数量:</span> {action.size}
                             </div>
                           )}
                           {action.price !== null && action.price !== undefined && (
                             <div>
-                              <span className="text-muted-foreground">Price:</span> ${action.price}
+                              <span className="text-muted-foreground">价格:</span> ${action.price}
                             </div>
                           )}
                         </div>

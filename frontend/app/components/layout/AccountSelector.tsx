@@ -85,14 +85,14 @@ export default function AccountSelector({ currentAccount, onAccountChange, usern
     return (
       <div className="w-64">
         <div className="text-xs text-muted-foreground p-2 border rounded">
-          No AI traders found
+          未找到AI交易员
         </div>
       </div>
     )
   }
 
   const displayName = (account: AccountWithAssets) => {
-    const accountName = account.name || account.username || `${account.account_type} Trader`
+    const accountName = account.name || account.username || `${account.account_type}交易员`
     return accountName
   }
 
@@ -108,13 +108,13 @@ export default function AccountSelector({ currentAccount, onAccountChange, usern
         onValueChange={(value) => onAccountChange(parseInt(value))}
       >
         <SelectTrigger className="w-full">
-          <SelectValue placeholder="Select AI Trader" className="truncate">
+          <SelectValue placeholder="选择AI交易员" className="truncate">
             <span className="truncate block">
               {currentAccountWithAssets
                 ? displayName(currentAccountWithAssets)
                 : currentAccount
-                  ? `${currentAccount.name || 'Unknown Trader'}`
-                  : 'Select AI Trader'
+                  ? `${currentAccount.name || '未知交易员'}`
+                  : '选择AI交易员'
               }
             </span>
           </SelectValue>
